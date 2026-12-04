@@ -67,6 +67,14 @@ class GameScreen(
             game.setScreen(BattleScreen(game, this, collidedEnemy))
             return
         }
+
+        val collidedNpc = world.checkNpcCollision()
+        if (collidedNpc != null) {
+            stage.cancelTouchFocus()
+            game.setScreen(DialogueScreen(game, this, collidedNpc))
+            return
+        }
+
         updateCamera(safeDelta)
 
         viewport.apply()

@@ -25,15 +25,45 @@ class GameWorld {
         Enemy("Skeleton", 450f, 250f, hp = 40, maxHp = 40, attack = 7)
     )
 
+    val npcs = listOf(
+        Npc(
+            name = "Guide",
+            x = 150f,
+            y = 120f,
+            greeting = "Hello! Watch out for red monsters.",
+            talkResponse = "You can SPARE them when their HP is low!"
+        ),
+        Npc(
+            name = "Villager",
+            x = 340f,
+            y = 220f,
+            greeting = "Nice day in the ruins, isn't it?",
+            talkResponse = "Stay determined on your journey!"
+        )
+    )
+
 
     fun update(delta: Float, dirX: Float, dirY: Float) {
         player.update(delta, dirX, dirY, walls)
+
+        for (npc in npcs) {
+            npc.update(delta)
+        }
     }
 
     fun checkEnemyCollision(): Enemy? {
         for (enemy in enemies) {
             if (player.bounds.overlaps(enemy.bounds)) {
                 return enemy
+            }
+        }
+        return null
+    }
+
+    fun checkNpcCollision(): Npc? {
+        for (npc in npcs) {
+            if (npc.talkCooldown <= 0f && player.bounds.overlaps(npc.bounds)) {
+                return npc
             }
         }
         return null
@@ -52,6 +82,11 @@ class GameWorld {
         shapeRenderer.setColor(0.9f, 0.2f, 0.2f, 1f)
         for (enemy in enemies) {
             enemy.render(shapeRenderer)
+        }
+
+        shapeRenderer.setColor(0.2f, 0.85f, 0.4f, 1f)
+        for (npc in npcs) {
+            npc.render(shapeRenderer)
         }
 
         // Игрок (белый цвет)
