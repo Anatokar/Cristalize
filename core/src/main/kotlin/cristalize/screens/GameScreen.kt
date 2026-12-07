@@ -5,6 +5,7 @@ import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.ScreenAdapter
 import com.badlogic.gdx.graphics.GL20
 import com.badlogic.gdx.graphics.OrthographicCamera
+import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer
 import com.badlogic.gdx.math.MathUtils
 import com.badlogic.gdx.scenes.scene2d.Stage
@@ -34,7 +35,7 @@ class GameScreen(
     private val touchpad = joystickData.first
     private val generatedTextures = joystickData.second
 
-    private val shapeRenderer = ShapeRenderer()
+    private val batch = SpriteBatch()
     private val world = GameWorld()
 
     override fun show() {
@@ -78,8 +79,8 @@ class GameScreen(
         updateCamera(safeDelta)
 
         viewport.apply()
-        shapeRenderer.projectionMatrix = camera.combined
-        world.render(shapeRenderer)
+        batch.projectionMatrix = camera.combined
+        world.render(batch)
 
         stage.viewport.apply()
         stage.act(safeDelta)
@@ -110,7 +111,7 @@ class GameScreen(
     }
 
     override fun dispose() {
-        shapeRenderer.dispose()
+        batch.dispose()
         stage.dispose()
         generatedTextures.forEach { it.dispose() }
     }

@@ -1,6 +1,7 @@
 package cristalize.world
 
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer
+import com.badlogic.gdx.graphics.Texture
+import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.math.Rectangle
 
 class Npc(
@@ -20,7 +21,7 @@ class Npc(
         }
     }
 
-    fun render(shapeRenderer: ShapeRenderer) {
-        shapeRenderer.rect(bounds.x, bounds.y, bounds.width, bounds.height)
+    fun render(batch: SpriteBatch, texture: Texture) {
+        batch.draw(texture, bounds.x, bounds.y, bounds.width, bounds.height)
     }
 }

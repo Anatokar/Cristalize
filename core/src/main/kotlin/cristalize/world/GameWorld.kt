@@ -1,6 +1,7 @@
 package cristalize.world
 
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer
+import com.badlogic.gdx.graphics.g2d.SpriteBatch
+import cristalize.utils.Assets
 import cristalize.utils.GameConfig
 
 class GameWorld {
@@ -69,30 +70,21 @@ class GameWorld {
         return null
     }
 
-    fun render(shapeRenderer: ShapeRenderer) {
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled)
+    fun render(batch: SpriteBatch) {
+        batch.begin()
 
-        // Стены
-        shapeRenderer.setColor(0.3f, 0.35f, 0.45f, 1f)
         for (wall in walls) {
-            wall.render(shapeRenderer)
+            wall.render(batch, Assets.wallTex)
         }
-
-        // Враги (красный цвет)
-        shapeRenderer.setColor(0.9f, 0.2f, 0.2f, 1f)
-        for (enemy in enemies) {
-            enemy.render(shapeRenderer)
-        }
-
-        shapeRenderer.setColor(0.2f, 0.85f, 0.4f, 1f)
         for (npc in npcs) {
-            npc.render(shapeRenderer)
+            npc.render(batch, Assets.npcTex)
         }
+        for (enemy in enemies) {
+            enemy.render(batch, Assets.enemyTex)
+        }
+        player.render(batch, Assets.playerTex)
 
-        // Игрок (белый цвет)
-        shapeRenderer.setColor(1f, 1f, 1f, 1f)
-        player.render(shapeRenderer)
-
-        shapeRenderer.end()
+        batch.end()
     }
+
 }

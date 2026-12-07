@@ -9,7 +9,6 @@ import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.Texture
 import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.badlogic.gdx.graphics.g2d.TextureRegion
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer
 import com.badlogic.gdx.scenes.scene2d.InputEvent
 import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Label
@@ -19,6 +18,8 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
 import com.badlogic.gdx.utils.Align
 import com.badlogic.gdx.utils.viewport.FitViewport
+import cristalize.utils.Assets
+import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import cristalize.utils.GameConfig
 import cristalize.world.Npc
 
@@ -31,7 +32,7 @@ class DialogueScreen(
     private val stage = Stage(
         FitViewport(GameConfig.WIDTH.toFloat(), GameConfig.HEIGHT.toFloat())
     )
-    private val shapeRenderer = ShapeRenderer()
+    private val batch = SpriteBatch()
     private val font = BitmapFont().apply {
         data.setScale(0.7f)
     }
@@ -115,15 +116,13 @@ class DialogueScreen(
     }
 
     override fun render(delta: Float) {
-        Gdx.gl.glClearColor(0.05f, 0.08f, 0.06f, 1f)
+        Gdx.gl.glClearColor(0.08f, 0.04f, 0.08f, 1f)
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
 
-        // Рисуем силуэт союзника по центру экрана (зеленый квадрат)
-        shapeRenderer.projectionMatrix = stage.camera.combined
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled)
-        shapeRenderer.setColor(0.2f, 0.85f, 0.4f, 1f)
-        shapeRenderer.rect(GameConfig.WIDTH / 2f - 16f, GameConfig.HEIGHT / 2f + 18f, 32f, 32f)
-        shapeRenderer.end()
+        batch.projectionMatrix = stage.camera.combined
+        batch.begin()
+        batch.draw(Assets.npcTex, GameConfig.WIDTH / 2f - 24f, GameConfig.HEIGHT / 2f + 6f, 48f, 48f)
+        batch.end()
 
         stage.act(delta)
         stage.draw()
@@ -135,7 +134,7 @@ class DialogueScreen(
 
     override fun dispose() {
         stage.dispose()
-        shapeRenderer.dispose()
+        batch.dispose()
         font.dispose()
         generatedTextures.forEach { it.dispose() }
     }
