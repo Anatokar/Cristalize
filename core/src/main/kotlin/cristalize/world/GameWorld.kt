@@ -12,13 +12,16 @@ class GameWorld {
     )
 
     val walls = listOf(
-        Wall(0f, 0f, GameConfig.MAP_WIDTH, 10f),
-        Wall(0f, GameConfig.MAP_HEIGHT - 10f, GameConfig.MAP_WIDTH, 10f),
-        Wall(0f, 0f, 10f, GameConfig.MAP_HEIGHT),
-        Wall(GameConfig.MAP_WIDTH - 10f, 0f, 10f, GameConfig.MAP_HEIGHT),
-        Wall(80f, 60f, 16f, 60f),
-        Wall(210f, 90f, 50f, 16f),
-        Wall(400f, 200f, 80f, 20f)
+        // Внешние стены толщиной ровно 1 тайл (16f)
+        Wall(0f, 0f, GameConfig.MAP_WIDTH, 16f), // Низ
+        Wall(0f, GameConfig.MAP_HEIGHT - 16f, GameConfig.MAP_WIDTH, 16f), // Верх
+        Wall(0f, 0f, 16f, GameConfig.MAP_HEIGHT), // Лево
+        Wall(GameConfig.MAP_WIDTH - 16f, 0f, 16f, GameConfig.MAP_HEIGHT), // Право
+
+        // Препятствия внутри (размеры и координаты кратны 16)
+        Wall(80f, 64f, 16f, 64f),    // Колонна 1x4 тайла
+        Wall(192f, 96f, 48f, 16f),   // Стена 3x1 тайла
+        Wall(320f, 176f, 80f, 32f)   // Блок 5x2 тайла
     )
 
     val enemies = mutableListOf(

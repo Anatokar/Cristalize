@@ -1,11 +1,11 @@
 package cristalize.utils
 
 object GameConfig {
-    const val WIDTH = 320
-    const val HEIGHT = 180
+    const val TILE_SIZE = 16f
+    const val WIDTH = 224
+    const val HEIGHT = 126
+    const val MAP_WIDTH = 512f
+    const val MAP_HEIGHT = 288f
 
-    const val MAP_WIDTH = 640f
-    const val MAP_HEIGHT = 360f
-
-    const val PLAYER_SPEED = 80f
+    const val PLAYER_SPEED = 70f
 }
