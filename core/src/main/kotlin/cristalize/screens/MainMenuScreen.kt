@@ -22,6 +22,7 @@ import com.badlogic.gdx.utils.Scaling
 import com.badlogic.gdx.utils.viewport.FitViewport
 import cristalize.utils.Assets
 import cristalize.utils.GameConfig
+import cristalize.world.CutsceneSlide
 
 class MainMenuScreen(
     private val game: Game
@@ -71,9 +72,27 @@ class MainMenuScreen(
 
         // 3. Создаём 4 кнопки меню
         val newGameBtn = createMenuButton(Assets.btnNewGameTex, Assets.btnNewGameDownTex) {
-            game.setScreen(GameScreen(game))
+            val introSlides = listOf(
+                CutsceneSlide(
+                    text = "Long ago, the world was powered by ancient Crystals...",
+                    image = Assets.menuBgTex // Сюда подставите картинку intro_1.png
+                ),
+                CutsceneSlide(
+                    text = "One day, the Great Crystal shattered into pieces.",
+                    image = Assets.enemyTex  // Сюда подставите картинку intro_2.png
+                ),
+                CutsceneSlide(
+                    text = "Now, only you can restore the light."
+                )
+            )
+
+            game.setScreen(CutsceneScreen(game, introSlides) {
+                // Что произойдет после окончания всех слайдов:
+                game.setScreen(GameScreen(game))
+            })
             dispose()
         }
+
 
         val loadBtn = createMenuButton(Assets.btnLoadTex, Assets.btnLoadDownTex) {
             infoLabel.setText("* No save file found yet!")
