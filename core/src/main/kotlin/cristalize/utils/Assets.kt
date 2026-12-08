@@ -16,6 +16,11 @@ object Assets {
     lateinit var btnLeaveTex: Texture
     lateinit var btnLeaveDownTex: Texture
 
+    lateinit var btnFightTex: Texture
+    lateinit var btnFightDownTex: Texture
+    lateinit var btnMercyTex: Texture
+    lateinit var btnMercyDownTex: Texture
+
     fun load() {
         playerTex = loadPixelTexture("player.png")
         enemyTex = loadPixelTexture("enemy.png")
@@ -28,6 +33,11 @@ object Assets {
         btnTalkDownTex = loadPixelTexture("btn_talk_down.png")
         btnLeaveTex = loadPixelTexture("btn_leave.png")
         btnLeaveDownTex = loadPixelTexture("btn_leave_down.png")
+
+        btnFightTex = loadPixelTexture("btn_fight.png")
+        btnFightDownTex = loadPixelTexture("btn_fight_down.png")
+        btnMercyTex = loadPixelTexture("btn_mercy.png")
+        btnMercyDownTex = loadPixelTexture("btn_mercy_down.png")
     }
 
     private fun loadPixelTexture(path: String): Texture {
@@ -49,5 +59,10 @@ object Assets {
         btnTalkDownTex.dispose()
         btnLeaveTex.dispose()
         btnLeaveDownTex.dispose()
+
+        btnFightTex.dispose()
+        btnFightDownTex.dispose()
+        btnMercyTex.dispose()
+        btnMercyDownTex.dispose()
     }
 }
