@@ -2,14 +2,14 @@
 package cristalize
 
 import com.badlogic.gdx.Game
-import cristalize.screens.GameScreen
+import cristalize.screens.MainMenuScreen
 import cristalize.utils.Assets
 
 class MyGame : Game() {
 
     override fun create() {
         Assets.load()
-        setScreen(GameScreen(this))
+        setScreen(MainMenuScreen(this))
     }
 
     override fun dispose() {

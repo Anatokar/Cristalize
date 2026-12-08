@@ -4,6 +4,15 @@ import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Texture
 
 object Assets {
+    lateinit var menuBgTex: Texture
+    lateinit var btnNewGameTex: Texture
+    lateinit var btnNewGameDownTex: Texture
+    lateinit var btnLoadTex: Texture
+    lateinit var btnLoadDownTex: Texture
+    lateinit var btnSettingsTex: Texture
+    lateinit var btnSettingsDownTex: Texture
+    lateinit var btnExitTex: Texture
+    lateinit var btnExitDownTex: Texture
     lateinit var playerTex: Texture
     lateinit var enemyTex: Texture
     lateinit var npcTex: Texture
@@ -22,6 +31,16 @@ object Assets {
     lateinit var btnMercyDownTex: Texture
 
     fun load() {
+        menuBgTex = loadPixelTexture("menu_bg.png")
+        btnNewGameTex = loadPixelTexture("btn_new_game.png")
+        btnNewGameDownTex = loadPixelTexture("btn_new_game_down.png")
+        btnLoadTex = loadPixelTexture("btn_load.png")
+        btnLoadDownTex = loadPixelTexture("btn_load_down.png")
+        btnSettingsTex = loadPixelTexture("btn_settings.png")
+        btnSettingsDownTex = loadPixelTexture("btn_settings_down.png")
+        btnExitTex = loadPixelTexture("btn_exit.png")
+        btnExitDownTex = loadPixelTexture("btn_exit_down.png")
+
         playerTex = loadPixelTexture("player.png")
         enemyTex = loadPixelTexture("enemy.png")
         npcTex = loadPixelTexture("npc.png")
@@ -48,6 +67,16 @@ object Assets {
     }
 
     fun dispose() {
+        menuBgTex.dispose()
+        btnNewGameTex.dispose()
+        btnNewGameDownTex.dispose()
+        btnLoadTex.dispose()
+        btnLoadDownTex.dispose()
+        btnSettingsTex.dispose()
+        btnSettingsDownTex.dispose()
+        btnExitTex.dispose()
+        btnExitDownTex.dispose()
+
         playerTex.dispose()
         enemyTex.dispose()
         npcTex.dispose()
