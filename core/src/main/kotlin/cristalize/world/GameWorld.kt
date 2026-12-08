@@ -46,12 +46,19 @@ class GameWorld {
         )
     )
 
+    val savePoints = listOf(
+        SavePoint("Crystal Ruins", 112f, 112f)
+    )
 
     fun update(delta: Float, dirX: Float, dirY: Float) {
         player.update(delta, dirX, dirY, walls)
 
         for (npc in npcs) {
             npc.update(delta)
+        }
+
+        for (sp in savePoints) {
+            sp.update(delta)
         }
     }
 
@@ -73,6 +80,15 @@ class GameWorld {
         return null
     }
 
+    fun checkSavePointCollision(): SavePoint? {
+        for (sp in savePoints) {
+            if (sp.cooldown <= 0f && player.bounds.overlaps(sp.bounds)) {
+                return sp
+            }
+        }
+        return null
+    }
+
     fun render(batch: SpriteBatch) {
         batch.begin()
 
@@ -86,6 +102,9 @@ class GameWorld {
         }
         for (enemy in enemies) {
             enemy.render(batch, Assets.enemyTex)
+        }
+        for (sp in savePoints) {
+            sp.render(batch, Assets.savePointTex)
         }
         player.render(batch, Assets.playerTex)
 

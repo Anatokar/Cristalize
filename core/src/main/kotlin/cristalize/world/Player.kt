@@ -9,9 +9,11 @@ class Player(
     x: Float,
     y: Float
 ) {
-    private val size = 12f
+    private val size = 16f
     val bounds = Rectangle(x, y, size, size)
 
+    var maxHp = 20
+    var hp = 20
     fun update(delta: Float, dirX: Float, dirY: Float, walls: List<Wall>) {
         // 1. Движение и проверка коллизий по оси X
         val oldX = bounds.x

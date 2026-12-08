@@ -22,6 +22,7 @@ import com.badlogic.gdx.utils.Scaling
 import com.badlogic.gdx.utils.viewport.FitViewport
 import cristalize.utils.Assets
 import cristalize.utils.GameConfig
+import cristalize.utils.SaveManager
 import cristalize.world.CutsceneSlide
 
 class MainMenuScreen(
@@ -96,7 +97,14 @@ class MainMenuScreen(
 
 
         val loadBtn = createMenuButton(Assets.btnLoadTex, Assets.btnLoadDownTex) {
-            infoLabel.setText("* No save file found yet!")
+            if (SaveManager.hasSave()) {
+                val loadedGame = GameScreen(game)
+                SaveManager.loadGame(loadedGame.world)
+                game.setScreen(loadedGame)
+                dispose()
+            } else {
+                infoLabel.setText("* No save file found yet!")
+            }
         }
 
         val settingsBtn = createMenuButton(Assets.btnSettingsTex, Assets.btnSettingsDownTex) {

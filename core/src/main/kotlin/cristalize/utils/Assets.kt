@@ -37,6 +37,10 @@ object Assets {
     lateinit var btnMenuTex: Texture
     lateinit var btnMenuDownTex: Texture
 
+    lateinit var savePointTex: Texture
+    lateinit var btnSaveTex: Texture
+    lateinit var btnSaveDownTex: Texture
+
     fun load() {
         menuBgTex = loadPixelTexture("menu_bg.png")
         btnNewGameTex = loadPixelTexture("btn_new_game.png")
@@ -71,6 +75,10 @@ object Assets {
         btnResumeDownTex = loadPixelTexture("btn_resume_down.png")
         btnMenuTex = loadPixelTexture("btn_menu.png")
         btnMenuDownTex = loadPixelTexture("btn_menu_down.png")
+
+        savePointTex = loadPixelTexture("save_point.png")
+        btnSaveTex = loadPixelTexture("btn_save.png")
+        btnSaveDownTex = loadPixelTexture("btn_save_down.png")
     }
 
     private fun loadPixelTexture(path: String): Texture {
@@ -114,5 +122,9 @@ object Assets {
         btnResumeDownTex.dispose()
         btnMenuTex.dispose()
         btnMenuDownTex.dispose()
+
+        savePointTex.dispose()
+        btnSaveTex.dispose()
+        btnSaveDownTex.dispose()
     }
 }

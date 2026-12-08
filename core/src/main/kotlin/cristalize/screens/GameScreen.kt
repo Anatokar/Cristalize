@@ -45,7 +45,7 @@ class GameScreen(
     private val generatedTextures = joystickData.second
 
     private val batch = SpriteBatch()
-    private val world = GameWorld()
+    val world = GameWorld()
     private val font = BitmapFont().apply {
         data.setScale(0.55f)
     }
@@ -170,6 +170,13 @@ class GameScreen(
             if (collidedNpc != null) {
                 stage.cancelTouchFocus()
                 game.setScreen(DialogueScreen(game, this, collidedNpc))
+                return
+            }
+
+            val collidedSave = world.checkSavePointCollision()
+            if (collidedSave != null) {
+                stage.cancelTouchFocus()
+                game.setScreen(SaveScreen(game, this, collidedSave))
                 return
             }
 
