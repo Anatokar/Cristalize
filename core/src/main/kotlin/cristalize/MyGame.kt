@@ -8,8 +8,8 @@ import cristalize.utils.Assets
 class MyGame : Game() {
 
     override fun create() {
-        setScreen(GameScreen(this))
         Assets.load()
+        setScreen(GameScreen(this))
     }
 
     override fun dispose() {
