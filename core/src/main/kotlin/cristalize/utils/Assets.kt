@@ -8,12 +8,14 @@ object Assets {
     lateinit var enemyTex: Texture
     lateinit var npcTex: Texture
     lateinit var wallTex: Texture
+    lateinit var floorTex: Texture
 
     fun load() {
         playerTex = loadPixelTexture("player.png")
         enemyTex = loadPixelTexture("enemy.png")
         npcTex = loadPixelTexture("npc.png")
         wallTex = loadPixelTexture("wall.png")
+        floorTex = loadPixelTexture("floor.png")
     }
 
     private fun loadPixelTexture(path: String): Texture {
@@ -28,5 +30,6 @@ object Assets {
         enemyTex.dispose()
         npcTex.dispose()
         wallTex.dispose()
+        floorTex.dispose()
     }
 }

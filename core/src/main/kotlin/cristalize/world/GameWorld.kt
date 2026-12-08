@@ -76,6 +76,8 @@ class GameWorld {
     fun render(batch: SpriteBatch) {
         batch.begin()
 
+        renderFloor(batch)
+
         for (wall in walls) {
             wall.render(batch, Assets.wallTex)
         }
@@ -90,4 +92,16 @@ class GameWorld {
         batch.end()
     }
 
+    private fun renderFloor(batch: SpriteBatch) {
+        val tileSize = GameConfig.TILE_SIZE
+        var x = 0f
+        while (x < GameConfig.MAP_WIDTH) {
+            var y = 0f
+            while (y < GameConfig.MAP_HEIGHT) {
+                batch.draw(Assets.floorTex, x, y, tileSize, tileSize)
+                y += tileSize
+            }
+            x += tileSize
+        }
+    }
 }
