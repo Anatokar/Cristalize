@@ -82,7 +82,8 @@ class MainMenuScreen(
                     image = Assets.enemyTex  // Сюда подставите картинку intro_2.png
                 ),
                 CutsceneSlide(
-                    text = "Now, only you can restore the light."
+                    text = "Now, only you can restore the light.",
+                    image = Assets.playerTex
                 )
             )
 

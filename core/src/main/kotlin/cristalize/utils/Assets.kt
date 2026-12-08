@@ -30,6 +30,13 @@ object Assets {
     lateinit var btnMercyTex: Texture
     lateinit var btnMercyDownTex: Texture
 
+    lateinit var btnPauseTex: Texture
+    lateinit var btnPauseDownTex: Texture
+    lateinit var btnResumeTex: Texture
+    lateinit var btnResumeDownTex: Texture
+    lateinit var btnMenuTex: Texture
+    lateinit var btnMenuDownTex: Texture
+
     fun load() {
         menuBgTex = loadPixelTexture("menu_bg.png")
         btnNewGameTex = loadPixelTexture("btn_new_game.png")
@@ -57,6 +64,13 @@ object Assets {
         btnFightDownTex = loadPixelTexture("btn_fight_down.png")
         btnMercyTex = loadPixelTexture("btn_mercy.png")
         btnMercyDownTex = loadPixelTexture("btn_mercy_down.png")
+
+        btnPauseTex = loadPixelTexture("btn_pause.png")
+        btnPauseDownTex = loadPixelTexture("btn_pause_down.png")
+        btnResumeTex = loadPixelTexture("btn_resume.png")
+        btnResumeDownTex = loadPixelTexture("btn_resume_down.png")
+        btnMenuTex = loadPixelTexture("btn_menu.png")
+        btnMenuDownTex = loadPixelTexture("btn_menu_down.png")
     }
 
     private fun loadPixelTexture(path: String): Texture {
@@ -93,5 +107,12 @@ object Assets {
         btnFightDownTex.dispose()
         btnMercyTex.dispose()
         btnMercyDownTex.dispose()
+
+        btnPauseTex.dispose()
+        btnPauseDownTex.dispose()
+        btnResumeTex.dispose()
+        btnResumeDownTex.dispose()
+        btnMenuTex.dispose()
+        btnMenuDownTex.dispose()
     }
 }
