@@ -14,6 +14,43 @@ class Player(
 
     var maxHp = 20
     var hp = 20
+
+    val attackPatterns: MutableList<Array<IntArray>> = mutableListOf(
+        // 1. Диагональный разрез (8x8)
+        arrayOf(
+            intArrayOf(1, 0, 0, 0, 0, 0, 0, 0),
+            intArrayOf(0, 1, 0, 0, 0, 0, 0, 0),
+            intArrayOf(0, 0, 1, 0, 0, 0, 0, 0),
+            intArrayOf(0, 0, 0, 1, 0, 0, 0, 0),
+            intArrayOf(0, 0, 0, 0, 1, 0, 0, 0),
+            intArrayOf(0, 0, 0, 0, 0, 1, 0, 0),
+            intArrayOf(0, 0, 0, 0, 0, 0, 1, 0),
+            intArrayOf(0, 0, 0, 0, 0, 0, 0, 1)
+        ),
+        // 2. Крест (8x8)
+        arrayOf(
+            intArrayOf(0, 0, 0, 1, 1, 0, 0, 0),
+            intArrayOf(0, 0, 0, 1, 1, 0, 0, 0),
+            intArrayOf(0, 0, 0, 1, 1, 0, 0, 0),
+            intArrayOf(1, 1, 1, 1, 1, 1, 1, 1),
+            intArrayOf(1, 1, 1, 1, 1, 1, 1, 1),
+            intArrayOf(0, 0, 0, 1, 1, 0, 0, 0),
+            intArrayOf(0, 0, 0, 1, 1, 0, 0, 0),
+            intArrayOf(0, 0, 0, 1, 1, 0, 0, 0)
+        ),
+        // 3. Ромб / Кристалл (8x8)
+        arrayOf(
+            intArrayOf(0, 0, 0, 1, 1, 0, 0, 0),
+            intArrayOf(0, 0, 1, 0, 0, 1, 0, 0),
+            intArrayOf(0, 1, 0, 0, 0, 0, 1, 0),
+            intArrayOf(1, 0, 0, 0, 0, 0, 0, 1),
+            intArrayOf(1, 0, 0, 0, 0, 0, 0, 1),
+            intArrayOf(0, 1, 0, 0, 0, 0, 1, 0),
+            intArrayOf(0, 0, 1, 0, 0, 1, 0, 0),
+            intArrayOf(0, 0, 0, 1, 1, 0, 0, 0)
+        )
+    )
+
     fun update(delta: Float, dirX: Float, dirY: Float, walls: List<Wall>) {
         // 1. Движение и проверка коллизий по оси X
         val oldX = bounds.x

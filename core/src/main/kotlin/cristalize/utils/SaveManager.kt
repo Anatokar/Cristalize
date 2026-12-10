@@ -38,4 +38,10 @@ object SaveManager {
         val aliveSet = if (aliveString.isEmpty()) emptySet() else aliveString.split(",").toSet()
         world.enemies.removeAll { it.name !in aliveSet }
     }
+
+    fun clearSave() {
+        val prefs = Gdx.app.getPreferences(PREFS_NAME)
+        prefs.clear()
+        prefs.flush()
+    }
 }

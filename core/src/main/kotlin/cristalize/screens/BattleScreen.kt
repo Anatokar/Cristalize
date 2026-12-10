@@ -8,6 +8,8 @@ import com.badlogic.gdx.graphics.GL20
 import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.badlogic.gdx.graphics.g2d.NinePatch
 import com.badlogic.gdx.graphics.g2d.TextureRegion
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer
+import com.badlogic.gdx.math.Vector2
 import com.badlogic.gdx.scenes.scene2d.InputEvent
 import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Image
@@ -25,31 +27,36 @@ import cristalize.utils.Assets
 import cristalize.utils.GameConfig
 import cristalize.world.Enemy
 import cristalize.world.Npc
+import cristalize.world.PatternGridMinigame
+import kotlin.math.roundToInt
 
 class BattleScreen(
     private val game: Game,
     private val previousScreen: GameScreen,
     private val enemy: Enemy,
-    private val allies: List<Npc> = emptyList() // Опциональный список союзников в бою
+    private val allies: List<Npc> = emptyList()
 ) : ScreenAdapter() {
 
     private enum class BattleState {
         PLAYER_TURN,
+        PLAYER_MINIGAME,
         ENEMY_TURN,
         VICTORY,
         DEFEAT
     }
 
     private var state = BattleState.PLAYER_TURN
-    private var playerHp = 20
-    private val playerMaxHp = 20
 
     private val stage = Stage(
         FitViewport(GameConfig.WIDTH.toFloat(), GameConfig.HEIGHT.toFloat())
     )
+    private val shapeRenderer = ShapeRenderer()
     private val font = BitmapFont().apply {
         data.setScale(0.5f)
     }
+
+    private var activeMinigame: PatternGridMinigame? = null
+    private val touchPoint = Vector2()
 
     private lateinit var statusLabel: Label
     private lateinit var playerHpLabel: Label
@@ -62,15 +69,14 @@ class BattleScreen(
     }
 
     private fun setupUI() {
+        val player = previousScreen.world.player
         val whiteStyle = Label.LabelStyle(font, Color.WHITE)
         val greenStyle = Label.LabelStyle(font, Color(0.35f, 0.95f, 0.45f, 1f))
         val redStyle = Label.LabelStyle(font, Color(1f, 0.35f, 0.35f, 1f))
 
-        // Общая рамка dialog_box для нижней панели кнопок
         val boxPatch = NinePatch(Assets.dialogBoxTex, 3, 3, 3, 3)
         val dialogBg = NinePatchDrawable(boxPatch)
 
-        // Текстурные кнопки FIGHT и MERCY
         val fightBtnStyle = ImageButton.ImageButtonStyle().apply {
             up = TextureRegionDrawable(TextureRegion(Assets.btnFightTex))
             down = TextureRegionDrawable(TextureRegion(Assets.btnFightDownTex))
@@ -80,52 +86,39 @@ class BattleScreen(
             down = TextureRegionDrawable(TextureRegion(Assets.btnMercyDownTex))
         }
 
-        // 1. Верхняя строка: лог / статус текущего хода
         statusLabel = Label("* ${enemy.name} blocks the way!", whiteStyle).apply {
             setAlignment(Align.center)
         }
 
-        // 2. Левая сторона арены: Игрок + союзники (если есть)
-        playerHpLabel = Label("YOU $playerHp/$playerMaxHp", greenStyle)
-        val playerImage = Image(Assets.playerTex).apply {
-            setScaling(Scaling.fit)
-        }
+        playerHpLabel = Label("YOU ${player.hp}/${player.maxHp}", greenStyle)
+        val playerImage = Image(Assets.playerTex).apply { setScaling(Scaling.fit) }
 
         val leftTeamTable = Table().apply {
             add(playerHpLabel).padBottom(2f).row()
             add(playerImage).size(24f, 24f).row()
-
-            // Если в отряде есть союзники, рисуем их ниже/рядом с игроком
             for (ally in allies) {
-                val allyImg = Image(ally.portrait ?: Assets.npcTex).apply {
-                    setScaling(Scaling.fit)
-                }
+                val allyImg = Image(ally.portrait ?: Assets.npcTex).apply { setScaling(Scaling.fit) }
                 add(allyImg).size(20f, 20f).padTop(3f).row()
             }
         }
 
-        // 3. Правая сторона арены: Враг
         enemyHpLabel = Label("${enemy.name.uppercase()} ${enemy.hp}/${enemy.maxHp}", redStyle)
-        val enemyImage = Image(Assets.enemyTex).apply {
-            setScaling(Scaling.fit)
-        }
+        val enemyImage = Image(Assets.enemyTex).apply { setScaling(Scaling.fit) }
 
         val rightEnemyTable = Table().apply {
             add(enemyHpLabel).padBottom(2f).row()
             add(enemyImage).size(28f, 28f)
         }
 
-        // Центральная арена (слева команда, справа враг)
         val arenaTable = Table().apply {
-            add(leftTeamTable).expandX().left().padLeft(24f)
-            add(rightEnemyTable).expandX().right().padRight(24f)
+            add(leftTeamTable).expandX().left().padLeft(20f)
+            add(rightEnemyTable).expandX().right().padRight(20f)
         }
 
-        // 4. Нижний блок: рамка dialog_box с кнопками действий
         val fightBtn = ImageButton(fightBtnStyle).apply {
             addListener(object : ClickListener() {
                 override fun clicked(event: InputEvent?, x: Float, y: Float) {
-                    if (state == BattleState.PLAYER_TURN) onPlayerAttack()
+                    if (state == BattleState.PLAYER_TURN) startAttackMinigame()
                 }
             })
         }
@@ -145,7 +138,6 @@ class BattleScreen(
             add(mercyBtn).size(64f, 16f)
         }
 
-        // Собираем экран вертикально
         val rootTable = Table().apply {
             setFillParent(true)
             pad(4f)
@@ -157,18 +149,39 @@ class BattleScreen(
         stage.addActor(rootTable)
     }
 
-    private fun onPlayerAttack() {
-        val damage = 10
+    private fun startAttackMinigame() {
+        state = BattleState.PLAYER_MINIGAME
+        buttonDialogBox.isVisible = false
+        statusLabel.setText("* Trace the pattern!")
+
+        val playerPatterns = previousScreen.world.player.attackPatterns
+        val chosenPattern = playerPatterns.random()
+
+        activeMinigame = PatternGridMinigame(
+            targetPattern = chosenPattern,
+            centerX = GameConfig.WIDTH / 2f,
+            centerY = GameConfig.HEIGHT / 2f + 4f,
+            boxSize = 64f,
+            maxTime = 4.0f
+        )
+    }
+
+    private fun finishAttackMinigame(accuracy: Float) {
+        activeMinigame = null
+        val maxDamage = 15
+        val damage = (maxDamage * accuracy).roundToInt()
+        val percent = (accuracy * 100).roundToInt()
+
         enemy.hp = (enemy.hp - damage).coerceAtLeast(0)
         updateHpText()
 
         if (enemy.hp <= 0) {
             state = BattleState.VICTORY
-            statusLabel.setText("* Victory! ${enemy.name} defeated.")
-            buttonDialogBox.isVisible = false
+            statusLabel.setText("* $percent% match! ${enemy.name} defeated.")
             finishBattleAfterDelay(victory = true)
         } else {
-            statusLabel.setText("* You dealt $damage DMG!")
+            val msg = if (damage > 0) "* $percent% match! Dealt $damage DMG!" else "* Missed! 0 DMG!"
+            statusLabel.setText(msg)
             startEnemyTurn()
         }
     }
@@ -188,13 +201,14 @@ class BattleScreen(
     private fun startEnemyTurn() {
         state = BattleState.ENEMY_TURN
         buttonDialogBox.isVisible = false
+        val player = previousScreen.world.player
 
         Timer.schedule(object : Timer.Task() {
             override fun run() {
-                playerHp = (playerHp - enemy.attack).coerceAtLeast(0)
+                player.hp = (player.hp - enemy.attack).coerceAtLeast(0)
                 updateHpText()
 
-                if (playerHp <= 0) {
+                if (player.hp <= 0) {
                     state = BattleState.DEFEAT
                     statusLabel.setText("* Game Over...")
                     finishBattleAfterDelay(victory = false)
@@ -214,7 +228,7 @@ class BattleScreen(
                     previousScreen.removeEnemy(enemy)
                     game.setScreen(previousScreen)
                 } else {
-                    game.setScreen(GameScreen(game))
+                    game.setScreen(MainMenuScreen(game))
                 }
                 dispose()
             }
@@ -222,7 +236,8 @@ class BattleScreen(
     }
 
     private fun updateHpText() {
-        playerHpLabel.setText("YOU $playerHp/$playerMaxHp")
+        val player = previousScreen.world.player
+        playerHpLabel.setText("YOU ${player.hp}/${player.maxHp}")
         enemyHpLabel.setText("${enemy.name.uppercase()} ${enemy.hp}/${enemy.maxHp}")
     }
 
@@ -232,6 +247,25 @@ class BattleScreen(
 
         stage.act(delta)
         stage.draw()
+
+        // Если активна мини-игра атаки — обновляем и рисуем её поверх арены
+        val minigame = activeMinigame
+        if (state == BattleState.PLAYER_MINIGAME && minigame != null) {
+            val isTouched = Gdx.input.isTouched
+            if (isTouched) {
+                touchPoint.set(Gdx.input.x.toFloat(), Gdx.input.y.toFloat())
+                stage.viewport.unproject(touchPoint) // Переводим экранные пиксели в координаты 224x126
+            }
+
+            minigame.update(delta, isTouched, touchPoint)
+
+            shapeRenderer.projectionMatrix = stage.camera.combined
+            minigame.render(shapeRenderer)
+
+            if (minigame.isFinished) {
+                finishAttackMinigame(minigame.calculateAccuracy())
+            }
+        }
     }
 
     override fun resize(width: Int, height: Int) {
@@ -240,6 +274,7 @@ class BattleScreen(
 
     override fun dispose() {
         stage.dispose()
+        shapeRenderer.dispose()
         font.dispose()
     }
 }

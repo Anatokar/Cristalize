@@ -108,7 +108,8 @@ class MainMenuScreen(
         }
 
         val settingsBtn = createMenuButton(Assets.btnSettingsTex, Assets.btnSettingsDownTex) {
-            infoLabel.setText("* Settings coming soon...")
+            game.setScreen(SettingsScreen(game))
+            dispose()
         }
 
         val exitBtn = createMenuButton(Assets.btnExitTex, Assets.btnExitDownTex) {
