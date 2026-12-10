@@ -141,7 +141,7 @@ class SettingsScreen(
         val settingsBox = Table().apply {
             background = boxBg
             pad(5f, 8f, 5f, 8f)
-            
+
             add(musicLabel).width(62f).left().padRight(6f)
             add(musicSlider).width(64f).height(10f).padBottom(4f).row()
 

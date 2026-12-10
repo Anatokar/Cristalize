@@ -13,7 +13,7 @@ class Npc(
     val talkResponse: String,
     val portrait: Texture? = null
 ) {
-    private val size = 14f
+    private val size = 16f
     val bounds = Rectangle(x, y, size, size)
     var talkCooldown = 0f
 

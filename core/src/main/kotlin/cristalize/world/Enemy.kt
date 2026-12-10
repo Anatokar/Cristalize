@@ -13,7 +13,7 @@ class Enemy(
     val maxHp: Int = 30,
     val attack: Int = 5
 ) {
-    private val size = 14f
+    private val size = 16f
     val bounds = Rectangle(x, y, size, size)
 
     fun render(batch: SpriteBatch, texture: Texture) {
